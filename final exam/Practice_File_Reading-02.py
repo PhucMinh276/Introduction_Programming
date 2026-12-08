@@ -1,23 +1,22 @@
 import pandas as pd
 
 data = {
-    "ten_mon" : ["  Toan   Roi   Rac  ", "Lap Trinh   Python", "  Co So  Du Lieu  ", "Mang May   Tinh"],
-    "ma_mon": ["IT-101", "IT.102", "IT-103", "IT.104"],
-    "tin_chi": [3, 4, 3, 2],
-    "ghi_chu": ["bat buoc", "bat buoc", "tu chon", "bat buoc"],
-    "diem_gk": [7.5, 8.5, 9.0, 7.0],
-    "diem_ck": [8.0, 9.0, 8.5, 7.5]
-    }
-df = pd.DataFrame(data = data,index = [1,2,3,4])
-df["ten_mon"] =df["ten_mon"].str.strip().str.replace(r"\s+", " ",regex = True)
-df["ma_mon"] = df["ma_mon"].str.replace("[-.]","",regex = True)
-df["tong_diem"] = df["diem_gk"] + df["diem_ck"]
-df = df.drop(columns = "ghi_chu")
-df_loc = df[(df["tong_diem"] > 16) & (df["tin_chi"] >= 3)]
-print("-----BANG SAU LOC-----")
+   "ten_xe": ["  Wave   Alpha  ", "Air   Blade   160", "  Vision   2025  ", "Exciter   155  "],
+"bien_so": ["77-K1.123", "77.K2-456", "77-K3.789", "77.K4-012"],
+"so_km": [1200, 2500, 800, 3200],
+"tinh_trang": ["moi", "da qua su dung", "moi", "da qua su dung"],
+"gia_niem_yet": [18.5, 56.0, 31.0, 48.0],
+"phi_ra_bien": [2.5, 4.0, 3.0, 3.5]}
+
+df = pd.DataFrame(data = data,index = [100,200,300,400])
+df["ten_xe"] = df["ten_xe"].str.strip().str.replace(r"\s+", " ", regex = True)
+df["bien_so"] = df["bien_so"].str.replace(r"[- .]","",regex = True)
+df["tong_gia"] = df["gia_niem_yet"] + df["phi_ra_bien"]
+df = df.drop(columns = "tinh_trang")
+df_loc = df[(df["tong_gia"] > 35) & (df["so_km"] >= 2000)]
+print("----DS SAU LOC----")
 print(df_loc)
-df_sx = df.sort_values(by = ["tong_diem","tin_chi"],ascending = [True,False])
-print("-----BANG SAU SX-----")
+df_sx = df.sort_values(by = ["tong_gia","so_km"], ascending = [False,True])
 print(df_sx)
-print("\n Gia tri tb cua diem gk la: ", df["diem_gk"].mean())
-print("\n Gia tri max cua tong diem la: ", df["tong_diem"].max())
+print("gia tri tb", df["gia_niem_yet"].mean())
+print("gia tri max", df["tong_gia"].max())
